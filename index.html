@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteBloom - Gamified Note Take Sandbox</title>
+    <meta name="description" content="A gorgeous, gamified educational note platform designed to enhance student absorption with real-time spelling adjustments and virtual study animats.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-periwinkle">
+
+    <div class="app-container">
+        
+        <!-- HEADER -->
+        <header>
+            <div class="brand-section">
+                <div class="brand-logo" id="logo-trigger">
+                    <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                    NoteBloom
+                </div>
+                <button class="btn-secondary" id="toggle-sidebar-btn" style="padding: 6px 12px; font-size: 11px; margin-left: 12px; display: none;" title="Toggle Notes List">
+                    <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+                    Notes
+                </button>
+            </div>
+
+            <!-- Gamified XP Progress Tracker -->
+            <div class="xp-tracker">
+                <div class="level-badge" id="level-badge-display">1</div>
+                <div class="xp-progress-container">
+                    <div class="xp-bar" id="xp-progress-bar"></div>
+                </div>
+                <div class="xp-text"><span id="current-xp-val">0</span> / <span id="target-xp-val">100</span> XP</div>
+            </div>
+
+            <!-- Quick Settings: Mute, Theme, Settings Panel -->
+            <div class="header-actions">
+                <button class="btn-primary" id="toggle-dashboard-btn" style="padding: 6px 12px; font-size: 11px; display: none; gap: 4px;" title="Toggle AI Control Panel">
+                    <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+                    AI Panel
+                </button>
+                
+                <div class="theme-selector">
+                    <button class="theme-btn p-peri active" onclick="setTheme('periwinkle')" title="Periwinkle Theme"></button>
+                    <button class="theme-btn p-sun" onclick="setTheme('sunset')" title="Sunset Theme"></button>
+                    <button class="theme-btn p-forest" onclick="setTheme('forest')" title="Forest Theme"></button>
+                    <button class="theme-btn p-cyber" onclick="setTheme('cyberpunk')" title="Cyber Midnight Theme"></button>
+                </div>
+                
+                <button class="btn-mute" id="mute-toggle-btn" title="Toggle Sound" aria-label="Toggle Sound">
+                    <svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </button>
+                
+                <button class="btn-secondary" id="open-settings-btn">
+                    <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                    Settings
+                </button>
+            </div>
+        </header>
+
+        <!-- SIDEBAR -->
+        <aside>
+            <button class="btn-primary" id="new-note-btn">
+                <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                New Note
+            </button>
+            
+            <div style="margin-top: 10px;">
+                <h4 class="sidebar-title">My Notes</h4>
+                <div class="note-list" id="notes-container">
+                    <!-- Notes loaded programmatically -->
+                </div>
+            </div>
+
+            <!-- Pomodoro Focus Ring Timer Widget -->
+            <div class="pomodoro-panel glass-panel">
+                <h4 class="sidebar-title" style="margin-bottom: 6px;">Focus Mode</h4>
+                <div class="timer-circle">
+                    <svg width="120" height="120" class="timer-ring">
+                        <circle stroke="rgba(255,255,255,0.04)" stroke-width="6" fill="transparent" r="50" cx="60" cy="60"/>
+                        <circle id="timer-progress-ring" class="timer-ring-circle" stroke-width="6" fill="transparent" r="50" cx="60" cy="60" stroke-dasharray="314" stroke-dashoffset="314"/>
+                    </svg>
+                    <div class="timer-time" id="timer-display">25:00</div>
+                </div>
+                <div class="timer-label" id="timer-status">Ready to Focus</div>
+                <div class="timer-controls">
+                    <button class="timer-btn" id="timer-toggle" title="Play/Pause" aria-label="Play or Pause Timer">
+                        <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    </button>
+                    <button class="timer-btn" id="timer-reset" title="Reset" aria-label="Reset Timer">
+                        <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main>
+            
+            <!-- Left Workspace Pane: Rich Text Editor -->
+            <section class="editor-workspace">
+                <div class="editor-toolbar">
+  <div class="action-buttons">
+    <div class="toolbar-group">
+      <button class="ai-pill-btn" id="btn-fix-spelling" title="Correct grammar, flow and typos instantly">
+        <svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Fix Spelling
+      </button>
+      <button class="ai-pill-btn" id="btn-ai-summary" title="Synthesize note highlights and create summary">
+        <svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        AI Summary
+      </button>
+    </div>
+
+    <span class="toolbar-divider" aria-hidden="true"></span>
+
+    <div class="toolbar-group">
+      <!-- Highlight colour -->
+      <div class="toolbar-color-pair" title="Highlight selected text">
+        <input type="color" id="highlight-color" class="color-swatch-input" value="#ffeb3b" aria-label="Highlight color">
+        <button type="button" class="ai-pill-btn" id="btn-highlight">
+          <svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+          Highlight
+        </button>
+      </div>
+      <!-- Font colour -->
+      <div class="toolbar-color-pair" title="Change text colour">
+        <input type="color" id="font-color" class="color-swatch-input" value="#ffffff" aria-label="Text color">
+        <button type="button" class="ai-pill-btn" id="btn-font-color">
+          <svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          Text Color
+        </button>
+      </div>
+      <!-- Font size -->
+      <label class="toolbar-field" for="highlight-size" title="Font size">
+        <span class="toolbar-label">Font Size</span>
+        <select id="highlight-size" class="toolbar-select" aria-label="Font Size">
+          <option value="13px">Small (13px)</option>
+          <option value="16px" selected>Medium (16px)</option>
+          <option value="20px">Large (20px)</option>
+          <option value="26px">XL (26px)</option>
+        </select>
+      </label>
+      <button type="button" class="ai-pill-btn" id="btn-bold" title="Bold selected text"><strong>B</strong> Bold</button>
+    </div>
+  </div>
+  <!-- Auto-Heal Toggle -->
+  <label class="ai-pill-btn toolbar-toggle-pill" title="Correct typos automatically as you type">
+    <input type="checkbox" id="toggle-auto-heal" style="accent-color:var(--color-primary);" checked>
+    <span>Auto-Heal</span>
+  </label>
+</div>
+
+                <div class="editor-single">
+                    <div class="pane-wrapper" style="height:100%;">
+                        <div class="pane-header">
+                            <div class="pane-title">
+                                <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                                My Notes
+                            </div>
+                            <div style="font-size: 11px; color: var(--color-text-muted);" id="autosave-indicator">Saved locally</div>
+                        </div>
+                        <input type="text" class="note-title-input" id="note-title" placeholder="Untitled Note" value="Educational Note Sandbox">
+                        <div class="rich-editor" id="raw-editor" contenteditable="true" spellcheck="true" data-placeholder="Start typing your notes here... Use the toolbar to highlight, bold, and color text!"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Dashboard Side Panel -->
+            <section class="dashboard-panel">
+                
+                <!-- Animat Screen (compact) -->
+                <div class="animat-section">
+                    <h4 class="panel-section-header">Virtual Study Animat</h4>
+                    <div class="animat-card glass-panel">
+                        <div id="zzz-layer" style="position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;"></div>
+                        <div class="animat-svg-container anim-floating" id="animat-stage"></div>
+                        <div class="animat-status" id="animat-bubble">Hoot! I'm Blinky! Ready to study?</div>
+                    </div>
+                </div>
+
+                <!-- Animat Select Strip -->
+                <div class="animat-select-section">
+                    <h4 class="panel-section-header" style="font-size: 11px;">Change Companion</h4>
+                    <div class="animat-selector-strip">
+                        <button class="animat-thumb active" data-animat="owl" title="Blinky the Owl">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="#8B5CF6" opacity="0.15"/>
+                                <ellipse cx="50" cy="52" rx="22" ry="24" fill="#8B5CF6"/>
+                                <!-- Cute details -->
+                                <circle cx="34" cy="51" r="3.5" fill="#F472B6" opacity="0.6"/>
+                                <circle cx="66" cy="51" r="3.5" fill="#F472B6" opacity="0.6"/>
+                                <circle cx="40" cy="45" r="8" fill="#FFF"/>
+                                <circle cx="40" cy="45" r="4" fill="#000"/>
+                                <circle cx="41.2" cy="43.8" r="1.2" fill="#FFF"/>
+                                <circle cx="60" cy="45" r="8" fill="#FFF"/>
+                                <circle cx="60" cy="45" r="4" fill="#000"/>
+                                <circle cx="61.2" cy="43.8" r="1.2" fill="#FFF"/>
+                                <polygon points="50,50 46,56 54,56" fill="#F59E0B"/>
+                            </svg>
+                        </button>
+                        <button class="animat-thumb" data-animat="cat" title="Neko the Cat">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="#D946EF" opacity="0.15"/>
+                                <polygon points="30,30 45,45 30,55" fill="#D946EF"/>
+                                <polygon points="70,30 55,45 70,55" fill="#D946EF"/>
+                                <circle cx="50" cy="55" r="22" fill="#D946EF"/>
+                                <!-- Cute details -->
+                                <circle cx="34" cy="57" r="3" fill="#F472B6" opacity="0.6"/>
+                                <circle cx="66" cy="57" r="3" fill="#F472B6" opacity="0.6"/>
+                                <circle cx="42" cy="52" r="6" fill="#FFF"/>
+                                <circle cx="42" cy="52" r="3" fill="#000"/>
+                                <circle cx="43.2" cy="50.8" r="1" fill="#FFF"/>
+                                <circle cx="58" cy="52" r="6" fill="#FFF"/>
+                                <circle cx="58" cy="52" r="3" fill="#000"/>
+                                <circle cx="59.2" cy="50.8" r="1" fill="#FFF"/>
+                                <polygon points="50,60 48,63 52,63" fill="#EF4444"/>
+                            </svg>
+                        </button>
+                        <button class="animat-thumb" data-animat="rabbit" title="Usagi the Rabbit">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="#10B981" opacity="0.15"/>
+                                <ellipse cx="40" cy="30" rx="6" ry="20" fill="#10B981"/>
+                                <ellipse cx="40" cy="30" rx="3" ry="14" fill="#F472B6"/>
+                                <ellipse cx="60" cy="30" rx="6" ry="20" fill="#10B981"/>
+                                <ellipse cx="60" cy="30" rx="3" ry="14" fill="#F472B6"/>
+                                <circle cx="50" cy="60" r="20" fill="#10B981"/>
+                                <!-- Cute details -->
+                                <circle cx="36" cy="59" r="3" fill="#F472B6" opacity="0.6"/>
+                                <circle cx="64" cy="59" r="3" fill="#F472B6" opacity="0.6"/>
+                                <circle cx="44" cy="56" r="5" fill="#FFF"/>
+                                <circle cx="44" cy="56" r="2.5" fill="#000"/>
+                                <circle cx="56" cy="56" r="5" fill="#FFF"/>
+                                <circle cx="56" cy="56" r="2.5" fill="#000"/>
+                                <polygon points="50,62 48,65 52,65" fill="#F59E0B"/>
+                            </svg>
+                        </button>
+                        <button class="animat-thumb" data-animat="penguin" title="Pippin the Penguin">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="#06B6D4" opacity="0.15"/>
+                                <ellipse cx="50" cy="55" rx="20" ry="24" fill="#0F172A"/>
+                                <ellipse cx="50" cy="58" rx="14" ry="18" fill="#FFF"/>
+                                <!-- Cute details -->
+                                <circle cx="36" cy="54" r="3" fill="#F472B6" opacity="0.6"/>
+                                <circle cx="64" cy="54" r="3" fill="#F472B6" opacity="0.6"/>
+                                <circle cx="44" cy="48" r="4" fill="#FFF"/>
+                                <circle cx="44" cy="48" r="2" fill="#000"/>
+                                <circle cx="56" cy="48" r="4" fill="#FFF"/>
+                                <circle cx="56" cy="48" r="2" fill="#000"/>
+                                <polygon points="50,52 46,58 54,58" fill="#F59E0B"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Premium Glass Capsule Tab Bar -->
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" data-tab="tab-companion">Flow State</button>
+                    <button class="tab-btn" data-tab="tab-chat">NoteBloom AI<span class="tab-notify-dot" id="chat-notify-dot"></span></button>
+                    <button class="tab-btn" data-tab="tab-context">Context<span class="tab-notify-dot" id="context-notify-dot"></span></button>
+                </div>
+
+                <!-- Tab Contents Wrapper (fills remaining height) -->
+                <div class="tab-contents-container">
+                    
+                    <!-- TAB 1: FLOW SPEEDOMETER -->
+                    <div class="tab-content-pane active-pane" id="tab-companion">
+                        <div class="flow-meter-card glass-panel">
+                            <div class="meter-wrapper">
+                                <svg width="160" height="90">
+                                    <defs>
+                                        <linearGradient id="meterGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="var(--color-primary)"/>
+                                            <stop offset="100%" stop-color="var(--color-secondary)"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path class="meter-bg" d="M 20 80 A 60 60 0 0 1 140 80"/>
+                                    <path id="flow-meter-bar" class="meter-fill" d="M 20 80 A 60 60 0 0 1 140 80"/>
+                                </svg>
+                                <div class="meter-pointer" id="flow-pointer"></div>
+                                
+                                <div class="wpm-display">
+                                    <div class="wpm-value" id="wpm-value-display">0</div>
+                                    <div class="wpm-label">WPM</div>
+                                </div>
+                            </div>
+
+                            <div class="flow-stats-row">
+                                <div class="stat-pill">
+                                    <span class="stat-pill-val" id="stat-accuracy">98%</span>
+                                    <span class="stat-pill-label">Flow Acc</span>
+                                </div>
+                                <div class="stat-pill">
+                                    <span class="stat-pill-val" id="stat-synthesis">3x</span>
+                                    <span class="stat-pill-label">Synthesis</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass-panel flow-info-card">
+                            <div class="flow-info-header">
+                                <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                Auto-Heal Spelling Active
+                            </div>
+                            <p>Common typos are automatically corrected as you type, adding <strong>Absorption XP</strong> in the background!</p>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: NoteBloom AI CHAT -->
+                    <div class="tab-content-pane" id="tab-chat">
+                        <div class="chat-container glass-panel">
+                            <div class="chat-ai-header">
+                                <span class="chat-ai-badge">AI</span>
+                                <div>
+                                    <div class="chat-ai-name">NoteBloom AI</div>
+                                </div>
+                            </div>
+                            <div class="chat-log" id="chat-log">
+                                <div class="chat-bubble chat-ai">
+                                    Hello! I am your NoteBloom AI. Ask me any study question -- history, science, math, or anything you're learning!
+                                </div>
+                            </div>
+                            <div class="chat-input-wrapper">
+                                <input type="text" class="chat-input-field" id="chat-input" placeholder="Ask NoteBloom AI anything...">
+                                <button class="chat-send-btn" id="chat-send-btn" title="Send Message">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: CONTEXT EXPANDER -->
+                    <div class="tab-content-pane" id="tab-context">
+                        <div class="context-container glass-panel" id="context-display-area">
+                            <div class="context-placeholder">
+                                <div class="context-placeholder-icon">
+                                    <svg class="icon-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                                </div>
+                                <p class="context-placeholder-title">Study Context Expander</p>
+                                <p class="context-placeholder-desc">Start typing notes. Your companion will automatically fetch related vocabulary, definitions, and academic concepts here in real-time.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- SETTINGS PANEL COLLAPSIBLE DRAWER -->
+        <div class="settings-drawer" id="settings-drawer">
+            <div class="settings-header">
+                <div class="settings-title">Platform Configurations</div>
+                <button class="close-settings-btn" id="close-settings-btn" aria-label="Close Settings">
+                    <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- OpenAI Customization -->
+            <div class="settings-field">
+                <label for="openai-api-key">OpenAI API Key</label>
+                <input type="password" class="settings-input" id="openai-api-key" placeholder="sk-...">
+                <p class="settings-help">
+                    Powers AI chat and note summaries. Get a key at platform.openai.com. Stored locally in your browser.
+                </p>
+            </div>
+
+            <div class="settings-field">
+                <label for="grok-api-key">Grok API Key (xAI)</label>
+                <input type="password" class="settings-input" id="grok-api-key" placeholder="xai-...">
+                <p class="settings-help">
+                    Alternative AI provider for chat and summaries. If both keys are set, Grok is used for chat. Get a key at console.x.ai.
+                </p>
+            </div>
+
+            <div class="settings-field">
+                <label for="ai-provider">Preferred AI Provider</label>
+                <select class="settings-input" id="ai-provider">
+                    <option value="auto">Auto (Grok if available, else OpenAI)</option>
+                    <option value="grok">Grok (xAI)</option>
+                    <option value="openai">OpenAI</option>
+                </select>
+            </div>
+
+            <div class="settings-field">
+                <label for="custom-prompt-anchor">AI Assistant Prompt Instructions</label>
+                <textarea class="settings-input" id="custom-prompt-anchor" rows="6" style="resize:none;" placeholder="Define Blinky's learning behavior..."></textarea>
+                <p class="settings-help">
+                    Instruct Blinky on the tone, language styling, or specific curriculum rules you want during AI synthesis.
+                </p>
+            </div>
+
+            <div style="margin-top: auto; display: flex; flex-direction:column; gap: 8px;">
+                <button class="btn-primary" id="save-settings-btn">Save Configurations</button>
+                <button class="btn-secondary" id="clear-local-btn" style="border-color: rgba(239, 68, 68, 0.4); color: #FCA5A5;">Reset Note Database</button>
+            </div>
+        </div>
+
+        <!-- LEVEL UP CONGRATULATIONS OVERLAY -->
+        <div class="level-modal-overlay" id="level-modal-overlay">
+            <div class="level-modal glass-panel">
+                <div class="level-modal-title">LEVEL UP!</div>
+                <p style="color: var(--color-text-muted); font-size:14px;">Your note absorption is intensifying.</p>
+                <div class="level-modal-number" id="level-modal-num">2</div>
+                <p style="font-weight: 500;" id="level-modal-message">Awesome! Keep typing to reach new focus heights.</p>
+                <button class="btn-primary" id="close-level-btn" style="margin-top:12px; min-width: 120px;">Continue</button>
+            </div>
+        </div>
+
+        <!-- AI NOTES SUMMARY OVERLAY -->
+        <div class="level-modal-overlay" id="summary-modal-overlay">
+            <div class="level-modal glass-panel" style="max-width: 500px;">
+                <div class="level-modal-title">AI Note Summary</div>
+                <p style="color: var(--color-text-muted); font-size:13px; margin-bottom: 8px;">Synthesized by NoteBloom AI</p>
+                <div id="summary-modal-text" style="color: var(--color-text-main); font-size: 14px; line-height: 1.6; text-align: left; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 16px; border-radius: 12px; max-height: 250px; overflow-y: auto; width:100%;">
+                    Loading summary...
+                </div>
+                <button class="btn-primary" id="close-summary-btn" style="margin-top:16px; min-width: 120px;">Close</button>
+            </div>
+        </div>
+
+    <div class="drawer-backdrop"></div>
+
+    <!-- SCRIPT INCLUSIONS -->
+    <script src="sounds.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
